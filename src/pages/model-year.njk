@@ -116,7 +116,7 @@
 <section class="sources" aria-labelledby="src">
 <h2 id="src">Sources</h2>
 <ol>
-<li><a href="{{ my.rec.complaints_source_url }}" rel="nofollow noopener">{{ my.rec.complaints_source_title }}: {{ my.rec.nhtsa_make }} {{ my.rec.nhtsa_model }} {{ my.year }}</a> <span class="checked">checked {{ my.rec.checked }}</span></li>
+<li><a href="{{ my.rec.complaints_source_url }}" rel="nofollow noopener">{{ my.rec.complaints_source_title }}: {{ my.rec.nhtsa_make }} {{ my.rec.nhtsa_complaints_model or my.rec.nhtsa_model }} {{ my.year }}</a> <span class="checked">checked {{ my.rec.checked }}</span></li>
 <li><a href="{{ my.rec.recalls_source_url }}" rel="nofollow noopener">{{ my.rec.recalls_source_title }}: {{ my.rec.nhtsa_make }} {{ my.rec.nhtsa_model }} {{ my.year }}</a> <span class="checked">checked {{ my.rec.checked }}</span></li>
 {% set withUnits = s.recalls | selectattr("has_potential_units") %}
 {% if withUnits | length %}<li>Potential units affected, where a recall shows one, come from NHTSA's Recalls API (<code>campaignNumber</code>), linked on that recall. The figure is for the whole campaign. Checked {{ my.rec.checked }}.</li>{% endif %}

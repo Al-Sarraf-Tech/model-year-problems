@@ -26,7 +26,17 @@ for (const m of cfg.models) {
   for (let y = cfg.years[0]; y <= cfg.years[1]; y++) {
     const key = `${slug(m.make)}-${slug(m.model)}-${y}`;
     if (filter && !(key === filter || key.startsWith(filter + "-"))) continue;
-    jobs.push({ ...m, year: y, key });
+    // Per-year spelling overrides. NHTSA sometimes files one model under different names in
+    // different years, and even differently in its complaints and recalls data. Example:
+    // CHRYSLER 2010 complaints are under "TOWN & COUNTRY" while 2010 recalls and all 2011+
+    // records are under "TOWN AND COUNTRY". Each map takes a year -> exact API value:
+    //   nhtsa_make_by_year / nhtsa_model_by_year      both endpoints
+    //   nhtsa_complaints_model_by_year                complaintsByVehicle only
+    const { nhtsa_model_by_year, nhtsa_make_by_year, nhtsa_complaints_model_by_year, ...base } = m;
+    const nhtsa_make = nhtsa_make_by_year?.[y] ?? m.nhtsa_make;
+    const nhtsa_model = nhtsa_model_by_year?.[y] ?? m.nhtsa_model;
+    const nhtsa_complaints_model = nhtsa_complaints_model_by_year?.[y] ?? nhtsa_model;
+    jobs.push({ ...base, nhtsa_make, nhtsa_model, nhtsa_complaints_model, year: y, key });
   }
 }
 
@@ -97,7 +107,8 @@ async function loadCampaign(num) {
 
 async function run(job) {
   const q = `make=${encodeURIComponent(job.nhtsa_make)}&model=${encodeURIComponent(job.nhtsa_model)}&modelYear=${job.year}`;
-  const complaintsUrl = `https://api.nhtsa.gov/complaints/complaintsByVehicle?${q}`;
+  const qc = `make=${encodeURIComponent(job.nhtsa_make)}&model=${encodeURIComponent(job.nhtsa_complaints_model)}&modelYear=${job.year}`;
+  const complaintsUrl = `https://api.nhtsa.gov/complaints/complaintsByVehicle?${qc}`;
   const recallsUrl = `https://api.nhtsa.gov/recalls/recallsByVehicle?${q}`;
   const [c, r] = await Promise.all([getJson(complaintsUrl), getJson(recallsUrl)]);
   // Compact rows (see complaints_fields) keep the committed cache small.
@@ -131,6 +142,8 @@ async function run(job) {
     year: job.year,
     nhtsa_make: job.nhtsa_make,
     nhtsa_model: job.nhtsa_model,
+    // Only present when the complaints spelling differs from nhtsa_model for this year.
+    ...(job.nhtsa_complaints_model !== job.nhtsa_model ? { nhtsa_complaints_model: job.nhtsa_complaints_model } : {}),
     checked: today,
     complaints_source_url: complaintsUrl,
     complaints_source_title: "NHTSA Complaints API (complaintsByVehicle)",

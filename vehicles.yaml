@@ -120,3 +120,6 @@ models:
   - { make: Chrysler, model: "200", nhtsa_make: CHRYSLER, nhtsa_model: "200" }
   - { make: Chevrolet, model: Traverse, nhtsa_make: CHEVROLET, nhtsa_model: TRAVERSE }
   - { make: Toyota, model: 4Runner, nhtsa_make: TOYOTA, nhtsa_model: 4RUNNER }
+  - { make: Chrysler, model: Town & Country, nhtsa_make: CHRYSLER, nhtsa_model: TOWN AND COUNTRY, nhtsa_complaints_model_by_year: { 2010: "TOWN & COUNTRY" } }
+  - { make: Hyundai, model: Tucson, nhtsa_make: HYUNDAI, nhtsa_model: TUCSON }
+  - { make: Kia, model: Soul, nhtsa_make: KIA, nhtsa_model: SOUL }

@@ -60,5 +60,5 @@
 
 <section class="sources" aria-labelledby="src">
 <h2 id="src">Sources</h2>
-<p>Each count comes from NHTSA's Complaints API (complaintsByVehicle) and Recalls API (recallsByVehicle) for make {{ hub.years[0].rec.nhtsa_make }}, model {{ hub.years[0].rec.nhtsa_model }}, one request per model year, for example <a href="{{ w.rec.complaints_source_url }}" rel="nofollow noopener">{{ w.rec.complaints_source_url }}</a>. Checked {{ hub.checked }}. See <a href="/about/">method</a>.</p>
+<p>Each count comes from NHTSA's Complaints API (complaintsByVehicle) and Recalls API (recallsByVehicle) for make {{ hub.years[0].rec.nhtsa_make }}, model {{ hub.years[0].rec.nhtsa_model }}{% for y in hub.years %}{% if y.rec.nhtsa_complaints_model %} (NHTSA files {{ y.year }} complaints under &ldquo;{{ y.rec.nhtsa_complaints_model }}&rdquo;, so that year's complaint count uses that spelling){% endif %}{% endfor %}, one request per model year, for example <a href="{{ w.rec.complaints_source_url }}" rel="nofollow noopener">{{ w.rec.complaints_source_url }}</a>. Checked {{ hub.checked }}. See <a href="/about/">method</a>.</p>
 </section>
