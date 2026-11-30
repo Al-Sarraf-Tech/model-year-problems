@@ -72,6 +72,7 @@ extra_pages:
   - ford/escape/2017
   - ford/fusion/2011
   - ford/edge/2011
+  - honda/odyssey/2018
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
   - { make: Ford, model: Fusion, component: STEERING, slug: steering }
@@ -123,3 +124,6 @@ models:
   - { make: Chrysler, model: Town & Country, nhtsa_make: CHRYSLER, nhtsa_model: TOWN AND COUNTRY, nhtsa_complaints_model_by_year: { 2010: "TOWN & COUNTRY" } }
   - { make: Hyundai, model: Tucson, nhtsa_make: HYUNDAI, nhtsa_model: TUCSON }
   - { make: Kia, model: Soul, nhtsa_make: KIA, nhtsa_model: SOUL }
+  - { make: Dodge, model: Journey, nhtsa_make: DODGE, nhtsa_model: JOURNEY }
+  - { make: Dodge, model: Durango, nhtsa_make: DODGE, nhtsa_model: DURANGO }
+  - { make: GMC, model: Acadia, nhtsa_make: GMC, nhtsa_model: ACADIA }
