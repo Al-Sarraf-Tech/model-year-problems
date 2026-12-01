@@ -127,3 +127,6 @@ models:
   - { make: Dodge, model: Journey, nhtsa_make: DODGE, nhtsa_model: JOURNEY }
   - { make: Dodge, model: Durango, nhtsa_make: DODGE, nhtsa_model: DURANGO }
   - { make: GMC, model: Acadia, nhtsa_make: GMC, nhtsa_model: ACADIA }
+  - { make: Hyundai, model: Santa Fe, nhtsa_make: HYUNDAI, nhtsa_model: SANTA FE }
+  - { make: Hyundai, model: Santa Fe Sport, nhtsa_make: HYUNDAI, nhtsa_model: SANTA FE SPORT }
+  - { make: Ford, model: Mustang, nhtsa_make: FORD, nhtsa_model: MUSTANG }
