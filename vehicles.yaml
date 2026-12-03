@@ -75,6 +75,8 @@ extra_pages:
   - honda/odyssey/2018
   - hyundai/tucson/2017
   - kia/soul/2014
+  - ford/mustang/2011
+  - kia/soul/2016
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
   - { make: Ford, model: Fusion, component: STEERING, slug: steering }
@@ -133,3 +135,4 @@ models:
   - { make: Hyundai, model: Santa Fe Sport, nhtsa_make: HYUNDAI, nhtsa_model: SANTA FE SPORT }
   - { make: Ford, model: Mustang, nhtsa_make: FORD, nhtsa_model: MUSTANG }
   - { make: Chevrolet, model: Tahoe, nhtsa_make: CHEVROLET, nhtsa_model: TAHOE }
+  - { make: Toyota, model: Prius, nhtsa_make: TOYOTA, nhtsa_model: PRIUS }
