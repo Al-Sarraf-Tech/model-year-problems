@@ -136,3 +136,6 @@ models:
   - { make: Ford, model: Mustang, nhtsa_make: FORD, nhtsa_model: MUSTANG }
   - { make: Chevrolet, model: Tahoe, nhtsa_make: CHEVROLET, nhtsa_model: TAHOE }
   - { make: Toyota, model: Prius, nhtsa_make: TOYOTA, nhtsa_model: PRIUS }
+  - { make: Volkswagen, model: Jetta, nhtsa_make: VOLKSWAGEN, nhtsa_model: JETTA }
+  - { make: Chevrolet, model: Impala, nhtsa_make: CHEVROLET, nhtsa_model: IMPALA }
+  - { make: GMC, model: Yukon, nhtsa_make: GMC, nhtsa_model: YUKON }
