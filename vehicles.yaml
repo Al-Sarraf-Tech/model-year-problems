@@ -78,6 +78,7 @@ extra_pages:
   - ford/mustang/2011
   - kia/soul/2016
   - toyota/prius/2012
+  - volkswagen/jetta/2019
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
   - { make: Ford, model: Fusion, component: STEERING, slug: steering }
@@ -142,3 +143,5 @@ models:
   - { make: GMC, model: Yukon, nhtsa_make: GMC, nhtsa_model: YUKON }
   - { make: Ford, model: Expedition, nhtsa_make: FORD, nhtsa_model: EXPEDITION }
   - { make: Jeep, model: Patriot, nhtsa_make: JEEP, nhtsa_model: PATRIOT }
+  - { make: Jeep, model: Compass, nhtsa_make: JEEP, nhtsa_model: COMPASS }
+  - { make: Nissan, model: Murano, nhtsa_make: NISSAN, nhtsa_model: MURANO }
