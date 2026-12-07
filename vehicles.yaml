@@ -78,6 +78,7 @@ extra_pages:
   - ford/mustang/2011
   - kia/soul/2016
   - toyota/prius/2012
+  - honda/odyssey/2019
   - volkswagen/jetta/2019
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
@@ -85,6 +86,7 @@ component_topics:
   - { make: Chevrolet, model: Equinox, component: ENGINE, slug: engine }
   - { make: Ford, model: Explorer, component: STEERING, slug: steering }
   - { make: Ford, model: Explorer, component: STRUCTURE, slug: structure }
+  - { make: Ford, model: Escape, component: ENGINE, slug: engine }
 models:
   - { make: Honda, model: Accord, nhtsa_make: HONDA, nhtsa_model: ACCORD }
   - { make: Honda, model: Civic, nhtsa_make: HONDA, nhtsa_model: CIVIC }
@@ -145,3 +147,5 @@ models:
   - { make: Jeep, model: Patriot, nhtsa_make: JEEP, nhtsa_model: PATRIOT }
   - { make: Jeep, model: Compass, nhtsa_make: JEEP, nhtsa_model: COMPASS }
   - { make: Nissan, model: Murano, nhtsa_make: NISSAN, nhtsa_model: MURANO }
+  - { make: Chevrolet, model: Colorado, nhtsa_make: CHEVROLET, nhtsa_model: COLORADO }
+  - { make: Toyota, model: Tundra, nhtsa_make: TOYOTA, nhtsa_model: TUNDRA }

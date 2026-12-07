@@ -203,12 +203,14 @@ Published:
   (15V171000 for 2011–2013; 21V316000, 24V031000, 25V347000, 26V448000 for 2015–2019), each with a campaignNumber lookup done by the fetch.
   Top group is the complaint count only; not the recalled population.
 
+- [x] Ford Escape engine, `/ford/escape/engine/` (fetched 2026-12-06). Engine is the most-named group in 2013-2014 and 2017-2019 (6,513 of 18,037 Escape complaints in years with records). 3 ENGINE campaigns returned; 2014 and 2017-2019 returned none. Page states the mismatch.
+
 Meets the count bar, not published:
 - (Published 2026-11-24, see above.) Ford Explorer structure. In the 2026-11-13 cache structure is top in 2015 (412), 2016 (594), 2017 (665), 2018 (288). In the 2026-11-06 cache, structure is the most-named group in 2015
   (411), 2016 (592), 2017 (665), and 2018 (288), with body recalls whose years overlap (including
   24V031000). Re-fetch Explorer before publishing. Same rules: the roof-rail and trim notices name
   the vehicles, and the complaint count is not that population.
-- Ford Escape engine. Engine is the most-named group in 2013 (1,269), 2014 (728), 2017 (1,585),
+- (Published 2026-12-06, see above.) Ford Escape engine. Engine is the most-named group in 2013 (1,269), 2014 (728), 2017 (1,585),
   2018 (1,173), and 2019 (322) in the 2026-11-07 cache. An ENGINE-component recall was returned for
   2013 (13V583000, 1.6L). 2014, 2017, 2018, and 2019 did not return an ENGINE campaign. 2014's
   related notice (17V209000) is filed under ENGINE AND ENGINE COOLING, a different group. Do not
@@ -221,6 +223,7 @@ Do not publish:
 - Any best-year or worst-year list. There is no exposure-normalized denominator in this cache.
 
 ## Blocked / needs a look
+- 2026-12-06 re-check: Nissan Murano 2018 still 18 complaints (2 recalls) after the full refresh; still a possible gap, no page. Nissan Frontier: fetched 2026-12-06 but not published; highest year 2012 has only 80 complaints (top group air bags, 23), 2010 and 2020 return 0 complaints, and the other years are 25-64, too thin for a page. Frontier removed from `models:` and its cache deleted; revisit only if a better source of volume appears.
 - Nissan Murano 2018: on 2026-12-05 the complaints API returned 18 (2017: 107, 2019: 45) with 2 recalls. Above the 10% rule so not flagged, and the model hub names it "fewest", but MY2018 is mid-generation, so this looks like a possible API gap rather than a quiet year. No page; re-check on the weekly refresh.
 - Ford F-150: on 2026-10-31 the complaints API returned 0 for model `F-150` 2012 and 2015 and 94 for
   2018, while the recalls API returned 14 recalls for 2015. That can't be the full complaint count for
@@ -239,6 +242,7 @@ Do not publish:
 - Kia Sorento 2010 / Chevrolet Cruze 2010: since 2026-11-25 both are marked near-empty (fewer than 10 complaints) and no longer named "fewest".
 
 ## Done outside the backlog
+- 2026-12-06: weekly full refresh (`npm run fetch` 649/649 model-years) plus nightly batch: Chevrolet Colorado (new model, page `chevrolet/colorado/2016`, 719 complaints, 4 recalls; steering most named, 467), Toyota Tundra (new model, page `toyota/tundra/2012`, 156 complaints, 4 recalls; engine most named, 57; 2010 returns 0 complaints, flagged gap) and the Ford Escape engine component topic. Honda Odyssey 2019 (1,032 complaints, 20 recalls) dropped out of the featured set after the refresh and was pinned in extra_pages so its live URL stays. Colorado 2013-2014 return 1 complaint each (no US Colorado those years), 2010 returns 0. Nissan Frontier skipped as too thin (see Blocked).
 - 2026-12-05: nightly batch of three: Jeep Compass (new model, page `jeep/compass/2018`), Nissan Murano (new model, page `nissan/murano/2015`), plus `volkswagen/jetta/2019` (556 complaints, 11 recalls; power train most named, 163, 29%; electrical system 155, engine 150; one park-it warning, 19V879000) via extra_pages. 33/33 model-years fetched 2026-12-05 (COMPASS, MURANO, JETTA); Jetta 2019 555 -> 556, other Jetta years unchanged, none went down. No new gap flags; Murano 2018 (18) noted as a possible gap (see Blocked). Sitemap 208 -> 213, nothing dropped, no pins. Suburban (recall-spelling decision) and Ram 1500 2010 (complaints-only make override) still held. Next: Sunday 2026-12-06 weekly full refresh; new-model ideas to spot-check: Chevrolet Colorado (2010 looks like a gap), Nissan Frontier, Toyota Tundra (2010 looks like a gap), Hyundai Santa Fe XL only if more data; Ford Escape engine component topic (page must lead with the campaign mismatch).
 - 2026-12-04: nightly batch of three: Ford Expedition (new model, page `ford/expedition/2019`), Jeep Patriot (new model, page `jeep/patriot/2014`), plus `toyota/prius/2012` (688 complaints, 6 recalls; service brakes most named, 322, 47%) via extra_pages. 33/33 model-years fetched 2026-12-04 (EXPEDITION, PATRIOT, PRIUS); Prius counts unchanged since 2026-12-02. No new gap flags. Sitemap 203 -> 208, nothing dropped, no pins. Suburban spelling found but not shipped (see the spot-check note below). Next: Jetta 2019 (555) via extra_pages; Chevrolet Suburban (needs a recall-spelling decision); Ram 1500 2010 complaints-only make override; Sunday 2026-12-06 weekly full refresh.
 - 2026-12-03: nightly batch of three new models: Volkswagen Jetta (page `volkswagen/jetta/2010`, new make page `/volkswagen/`), Chevrolet Impala (page `chevrolet/impala/2014`), GMC Yukon (page `gmc/yukon/2015`). 33/33 model-years fetched 2026-12-03 (JETTA, IMPALA, YUKON). No new gap flags; Jetta 2018 (32) and Yukon 2014 (61) are changeover-year lows above the 10% rule (Jetta 2018 is named "fewest"); Impala 2014 likely mixes IMPALA and IMPALA LIMITED. Sitemap 196 -> 203, nothing dropped, no pins. Next: Ford Expedition (re-checked 2026-12-03: 58/0, 71/0, 119/3, 93/0, 72/0, 165/3, 217/3, 360/4, 390/14, 537/11, 436/18 for 2010–2020; plausible), Jeep Patriot; find the Suburban spelling; Prius 2012 (688) and Jetta 2019 (555) via extra_pages; Ram 1500 2010 still needs a complaints-only make override. Sunday 2026-12-06: weekly full refresh.
