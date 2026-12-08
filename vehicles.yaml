@@ -80,6 +80,9 @@ extra_pages:
   - toyota/prius/2012
   - honda/odyssey/2019
   - volkswagen/jetta/2019
+  - jeep/cherokee/2019
+  - jeep/grand-cherokee/2012
+  - ram/1500/2016
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
   - { make: Ford, model: Fusion, component: STEERING, slug: steering }
