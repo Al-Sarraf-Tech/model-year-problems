@@ -101,6 +101,9 @@ extra_pages:
   - kia/sorento/2014
   - kia/sorento/2013
   - honda/pilot/2017
+  - honda/pilot/2019
+  - ford/edge/2016
+  - kia/optima/2012
 component_topics:
   - { make: Ford, model: Focus, component: POWER TRAIN, slug: power-train }
   - { make: Ford, model: Fusion, component: STEERING, slug: steering }
